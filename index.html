@@ -1,0 +1,3138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مركز الشفاء الطبي | رعاية طبية متكاملة</title>
+
+    <meta name="description"
+          content="مركز الشفاء الطبي - خدمات طبية متكاملة وحجز المواعيد بسهولة.">
+
+    <meta name="theme-color" content="#0b7285">
+
+    <style>
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family:
+                "Cairo",
+                "Tahoma",
+                "Arial",
+                sans-serif;
+
+            background: #f7fbfc;
+            color: #17323a;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title span {
+            display: inline-block;
+            color: #0b7285;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            color: #12343b;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: #70858b;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        header {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,.05);
+            transition: .3s;
+        }
+
+        header.scrolled {
+            box-shadow: 0 8px 30px rgba(20,60,70,.10);
+        }
+
+        .navbar {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 900;
+            color: #0b7285;
+            font-size: 20px;
+            white-space: nowrap;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 14px;
+            background: linear-gradient(135deg,#0b7285,#20a4b8);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            box-shadow: 0 8px 20px rgba(11,114,133,.25);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        nav a {
+            font-size: 14px;
+            font-weight: 700;
+            color: #46636a;
+            transition: .25s;
+            position: relative;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #0b7285;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: #0b7285;
+            transition: .25s;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .phone-btn {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: #e8f7f8;
+            color: #0b7285;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .menu-btn {
+            display: none;
+            border: 0;
+            background: #eaf7f8;
+            color: #0b7285;
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 22px;
+        }
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+            min-height: 760px;
+            padding-top: 140px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 90% 10%, rgba(43,181,199,.18), transparent 30%),
+                linear-gradient(135deg,#effafb,#ffffff);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: rgba(11,114,133,.06);
+            left: -180px;
+            bottom: -200px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content {
+            animation: fadeUp .8s ease both;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            color: #0b7285;
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 8px 30px rgba(11,114,133,.08);
+            margin-bottom: 22px;
+        }
+
+        .badge i {
+            width: 8px;
+            height: 8px;
+            background: #20c997;
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 64px);
+            line-height: 1.25;
+            color: #12343b;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 strong {
+            color: #0b7285;
+        }
+
+        .hero-description {
+            color: #647b81;
+            max-width: 650px;
+            font-size: 17px;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            border: 0;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 24px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg,#0b7285,#1195aa);
+            color: white;
+            box-shadow: 0 12px 25px rgba(11,114,133,.22);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 35px rgba(11,114,133,.28);
+        }
+
+        .btn-light {
+            background: white;
+            color: #0b7285;
+            border: 1px solid #dbecef;
+        }
+
+        .btn-light:hover {
+            transform: translateY(-3px);
+            border-color: #0b7285;
+        }
+
+        .hero-card {
+            position: relative;
+            animation: fadeUp 1s .15s ease both;
+        }
+
+        .doctor-visual {
+            min-height: 500px;
+            border-radius: 35px;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(145deg,#dff6f7,#a9e2e8);
+            box-shadow: 0 30px 80px rgba(11,114,133,.15);
+            display: flex;
+            align-items: end;
+            justify-content: center;
+        }
+
+        .doctor-placeholder {
+            width: 72%;
+            height: 78%;
+            border-radius: 150px 150px 30px 30px;
+            background:
+                linear-gradient(160deg,#ffffff,#d8f2f4);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 110px;
+            color: #0b7285;
+        }
+
+        .doctor-placeholder::before {
+            content: "⚕";
+            font-size: 160px;
+            opacity: .16;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            border-radius: 18px;
+            padding: 14px 17px;
+            box-shadow: 0 18px 45px rgba(20,70,80,.16);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .floating-card.top {
+            top: 35px;
+            right: -20px;
+        }
+
+        .floating-card.bottom {
+            bottom: 35px;
+            left: -20px;
+        }
+
+        .floating-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: #e8f7f8;
+            color: #0b7285;
+            font-size: 20px;
+        }
+
+        .floating-card small {
+            display: block;
+            color: #819398;
+            font-size: 11px;
+        }
+
+        .floating-card strong {
+            font-size: 13px;
+            color: #24454c;
+        }
+
+        /* =====================================================
+           STATS
+        ===================================================== */
+
+        .stats {
+            margin-top: -45px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .stats-grid {
+            background: white;
+            border-radius: 25px;
+            padding: 28px;
+            box-shadow: 0 20px 55px rgba(23,70,80,.10);
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 20px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 15px;
+            border-left: 1px solid #edf3f4;
+        }
+
+        .stat:last-child {
+            border-left: 0;
+        }
+
+        .stat strong {
+            display: block;
+            color: #0b7285;
+            font-size: 31px;
+            font-weight: 900;
+        }
+
+        .stat span {
+            color: #7b8d92;
+            font-size: 13px;
+        }
+
+        /* =====================================================
+           SERVICES
+        ===================================================== */
+
+        .services {
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+        }
+
+        .service-card {
+            padding: 30px;
+            border: 1px solid #e7f0f1;
+            border-radius: 22px;
+            background: #fff;
+            transition: .3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 4px;
+            width: 0;
+            background: #0b7285;
+            transition: .3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 45px rgba(20,80,90,.10);
+            border-color: #d3eaed;
+        }
+
+        .service-card:hover::before {
+            width: 100%;
+        }
+
+        .service-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 17px;
+            display: grid;
+            place-items: center;
+            background: #e9f8f9;
+            color: #0b7285;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+            color: #173c44;
+        }
+
+        .service-card p {
+            color: #75888d;
+            font-size: 14px;
+        }
+
+        /* =====================================================
+           ABOUT
+        ===================================================== */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            min-height: 430px;
+            border-radius: 30px;
+            background:
+                linear-gradient(135deg,#d9f5f6,#f4ffff);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-symbol {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            color: #0b7285;
+            font-size: 150px;
+            opacity: .13;
+        }
+
+        .about-box {
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            left: 25px;
+            background: rgba(255,255,255,.94);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 15px 40px rgba(30,80,90,.10);
+        }
+
+        .about-box strong {
+            color: #0b7285;
+            font-size: 20px;
+        }
+
+        .about-content h2 {
+            font-size: 40px;
+            line-height: 1.3;
+            color: #173b43;
+            margin-bottom: 18px;
+        }
+
+        .about-content > p {
+            color: #708388;
+            margin-bottom: 25px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #456269;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .check {
+            width: 28px;
+            height: 28px;
+            flex: 0 0 28px;
+            border-radius: 50%;
+            background: #dff5ee;
+            color: #15966d;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+        }
+
+        /* =====================================================
+           DOCTORS
+        ===================================================== */
+
+        .doctors {
+            background: white;
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 22px;
+        }
+
+        .doctor-card {
+            border-radius: 25px;
+            overflow: hidden;
+            border: 1px solid #e6eff0;
+            background: white;
+            transition: .3s;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 50px rgba(20,80,90,.12);
+        }
+
+        .doctor-photo {
+            height: 280px;
+            background:
+                linear-gradient(145deg,#e1f6f7,#b8e8ec);
+            display: grid;
+            place-items: center;
+            font-size: 100px;
+            color: #0b7285;
+        }
+
+        .doctor-info {
+            padding: 22px;
+        }
+
+        .doctor-info h3 {
+            color: #173c44;
+        }
+
+        .doctor-info p {
+            color: #0b7285;
+            font-size: 13px;
+            font-weight: 800;
+            margin: 5px 0 12px;
+        }
+
+        .doctor-info small {
+            color: #7b8c91;
+        }
+
+        .doctor-tags {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .doctor-tags span {
+            background: #f0f8f9;
+            color: #557177;
+            padding: 5px 9px;
+            border-radius: 8px;
+            font-size: 11px;
+        }
+
+        /* =====================================================
+           BOOKING
+        ===================================================== */
+
+        .booking-section {
+            background:
+                linear-gradient(135deg,#083f4b,#0b7285);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .booking-section::after {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.04);
+            left: -200px;
+            top: -200px;
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: .75fr 1.25fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .booking-text h2 {
+            font-size: 42px;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .booking-text p {
+            color: #c9e4e7;
+            margin-bottom: 30px;
+        }
+
+        .booking-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .booking-list div {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #e3f4f5;
+        }
+
+        .booking-form {
+            background: white;
+            color: #17343b;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 30px 70px rgba(0,0,0,.18);
+        }
+
+        .booking-form h3 {
+            font-size: 24px;
+            margin-bottom: 22px;
+            color: #123a42;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 800;
+            color: #486269;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            border: 1px solid #dce9eb;
+            border-radius: 12px;
+            padding: 12px 14px;
+            outline: none;
+            background: #fbfdfd;
+            color: #17343b;
+            transition: .2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #0b7285;
+            box-shadow: 0 0 0 3px rgba(11,114,133,.08);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-note {
+            font-size: 11px;
+            color: #8a9b9f;
+            margin-top: 10px;
+        }
+
+        /* =====================================================
+           TESTIMONIALS
+        ===================================================== */
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+        }
+
+        .testimonial {
+            background: white;
+            border: 1px solid #e6eff0;
+            border-radius: 22px;
+            padding: 28px;
+        }
+
+        .stars {
+            color: #f3b33e;
+            margin-bottom: 14px;
+            letter-spacing: 3px;
+        }
+
+        .testimonial p {
+            color: #718489;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .person {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .person-avatar {
+            width: 44px;
+            height: 44px;
+            background: #e6f7f8;
+            color: #0b7285;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+        }
+
+        .person strong {
+            display: block;
+            color: #294950;
+            font-size: 13px;
+        }
+
+        .person small {
+            color: #91a0a4;
+            font-size: 11px;
+        }
+
+        /* =====================================================
+           FAQ
+        ===================================================== */
+
+        .faq {
+            background: white;
+        }
+
+        .faq-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .faq-item {
+            border: 1px solid #e4edef;
+            border-radius: 15px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            border: 0;
+            background: white;
+            padding: 18px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #284850;
+            font-weight: 800;
+            text-align: right;
+        }
+
+        .faq-question span:last-child {
+            color: #0b7285;
+            font-size: 20px;
+            transition: .3s;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: .35s;
+            color: #74858a;
+            font-size: 14px;
+        }
+
+        .faq-answer p {
+            padding: 0 20px 18px;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+        }
+
+        .faq-item.open .faq-question span:last-child {
+            transform: rotate(45deg);
+        }
+
+        /* =====================================================
+           CONTACT
+        ===================================================== */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 25px;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 22px;
+            border: 1px solid #e6eff0;
+            padding: 28px;
+        }
+
+        .contact-card h3 {
+            color: #173c44;
+            margin-bottom: 22px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            flex: 0 0 45px;
+            background: #e9f8f9;
+            color: #0b7285;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: #36545b;
+            font-size: 13px;
+        }
+
+        .contact-item span {
+            color: #7d8d92;
+            font-size: 13px;
+        }
+
+        .map {
+            min-height: 350px;
+            border-radius: 22px;
+            overflow: hidden;
+            background: #dceff1;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border: 0;
+        }
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            background: #092f37;
+            color: white;
+            padding-top: 65px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 45px;
+        }
+
+        .footer-brand p {
+            color: #a9c0c4;
+            font-size: 13px;
+            margin: 17px 0;
+            max-width: 350px;
+        }
+
+        .socials {
+            display: flex;
+            gap: 8px;
+        }
+
+        .socials a {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,.07);
+            border-radius: 10px;
+            color: white;
+            transition: .2s;
+        }
+
+        .socials a:hover {
+            background: #0b7285;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 18px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: #a9c0c4;
+            font-size: 13px;
+            margin-bottom: 10px;
+            transition: .2s;
+        }
+
+        .footer-col a:hover {
+            color: white;
+            transform: translateX(-4px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,.08);
+            padding: 20px 0;
+            text-align: center;
+            color: #8fa8ac;
+            font-size: 12px;
+        }
+
+        /* =====================================================
+           FLOATING BUTTONS
+        ===================================================== */
+
+        .whatsapp {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #25d366;
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 27px;
+            z-index: 900;
+            box-shadow: 0 12px 30px rgba(37,211,102,.30);
+            transition: .3s;
+        }
+
+        .whatsapp:hover {
+            transform: scale(1.08);
+        }
+
+        .top-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            border: 0;
+            border-radius: 12px;
+            background: #0b7285;
+            color: white;
+            cursor: pointer;
+            z-index: 900;
+            opacity: 0;
+            visibility: hidden;
+            transition: .3s;
+        }
+
+        .top-btn.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        .toast {
+            position: fixed;
+            top: 95px;
+            left: 25px;
+            background: #123f47;
+            color: white;
+            padding: 14px 20px;
+            border-radius: 13px;
+            box-shadow: 0 15px 40px rgba(0,0,0,.18);
+            z-index: 3000;
+            transform: translateX(-150%);
+            transition: .4s;
+            font-size: 13px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* =====================================================
+           ANIMATIONS
+        ===================================================== */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: .7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            nav {
+                gap: 14px;
+            }
+
+            .header-actions .phone-btn {
+                display: none;
+            }
+
+            .hero-grid,
+            .about-grid,
+            .booking-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-bottom: 100px;
+            }
+
+            .hero-card {
+                max-width: 650px;
+                margin: auto;
+                width: 100%;
+            }
+
+            .about-image {
+                max-width: 650px;
+                width: 100%;
+                margin: auto;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+
+            .section {
+                padding: 65px 0;
+            }
+
+            nav {
+                position: fixed;
+                top: 78px;
+                right: 4%;
+                left: 4%;
+                background: white;
+                border-radius: 18px;
+                padding: 18px;
+                box-shadow: 0 20px 50px rgba(20,70,80,.15);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
+                transform: translateY(-20px);
+                opacity: 0;
+                visibility: hidden;
+                transition: .3s;
+            }
+
+            nav.open {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            nav a {
+                padding: 11px;
+            }
+
+            nav a::after {
+                display: none;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .hero {
+                min-height: auto;
+                padding-top: 125px;
+            }
+
+            .hero h1 {
+                font-size: 39px;
+            }
+
+            .doctor-visual {
+                min-height: 390px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                padding: 15px;
+            }
+
+            .stat {
+                border: 0;
+            }
+
+            .services-grid,
+            .doctors-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .floating-card.top {
+                right: 10px;
+            }
+
+            .floating-card.bottom {
+                left: 10px;
+            }
+
+            .whatsapp {
+                left: 15px;
+                bottom: 15px;
+            }
+
+            .top-btn {
+                right: 15px;
+                bottom: 15px;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .booking-form {
+                padding: 20px;
+            }
+
+            .booking-text h2 {
+                font-size: 31px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header id="header">
+
+    <div class="container navbar">
+
+        <a href="#home" class="logo">
+
+            <div class="logo-icon">
+                ⚕
+            </div>
+
+            <span>
+                مركز الشفاء الطبي
+            </span>
+
+        </a>
+
+        <nav id="mainNav">
+
+            <a href="#home" class="active">الرئيسية</a>
+
+            <a href="#services">خدماتنا</a>
+
+            <a href="#about">عن المركز</a>
+
+            <a href="#doctors">الأطباء</a>
+
+            <a href="#booking">حجز موعد</a>
+
+            <a href="#contact">تواصل معنا</a>
+
+        </nav>
+
+        <div class="header-actions">
+
+            <a
+                class="phone-btn"
+                href="tel:01066336953"
+            >
+                ☎
+                01066336953
+            </a>
+
+            <button
+                class="menu-btn"
+                id="menuBtn"
+                aria-label="فتح القائمة"
+            >
+                ☰
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                <i></i>
+                رعاية طبية موثوقة على مدار الأسبوع
+            </div>
+
+            <h1>
+                صحتك أولويتنا،
+                <br>
+                <strong>ورعايتك مسؤوليتنا</strong>
+            </h1>
+
+            <p class="hero-description">
+                نقدم لك تجربة طبية متكاملة تجمع بين الخبرة،
+                الاهتمام بالمريض، والتقنيات الحديثة،
+                في بيئة مريحة وآمنة لك ولعائلتك.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a
+                    href="#booking"
+                    class="btn btn-primary"
+                >
+                    📅 احجز موعدك الآن
+                </a>
+
+                <a
+                    href="tel:01066336953"
+                    class="btn btn-light"
+                >
+                    ☎ اتصل بنا
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-card">
+
+            <div class="doctor-visual">
+
+                <div class="doctor-placeholder"></div>
+
+                <div class="floating-card top">
+
+                    <div class="floating-icon">
+                        ✓
+                    </div>
+
+                    <div>
+                        <small>رضا المرضى</small>
+                        <strong>98% تقييم إيجابي</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="floating-card bottom">
+
+                    <div class="floating-icon">
+                        🕐
+                    </div>
+
+                    <div>
+                        <small>مواعيد مرنة</small>
+                        <strong>احجز في الوقت المناسب</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     STATS
+========================================================= -->
+
+<section class="stats">
+
+    <div class="container">
+
+        <div class="stats-grid reveal">
+
+            <div class="stat">
+                <strong>+10</strong>
+                <span>سنوات من الخبرة</span>
+            </div>
+
+            <div class="stat">
+                <strong>+25K</strong>
+                <span>مريض تم خدمتهم</span>
+            </div>
+
+            <div class="stat">
+                <strong>+15</strong>
+                <span>طبيب متخصص</span>
+            </div>
+
+            <div class="stat">
+                <strong>24/7</strong>
+                <span>دعم واستقبال</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SERVICES
+========================================================= -->
+
+<section class="section services" id="services">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <span>خدماتنا الطبية</span>
+
+            <h2>
+                كل احتياجاتك الصحية في مكان واحد
+            </h2>
+
+            <p>
+                فريق طبي متخصص وخدمات متنوعة لمساعدتك
+                في الحصول على أفضل رعاية ممكنة.
+            </p>
+
+        </div>
+
+
+        <div class="services-grid">
+
+            <div class="service-card reveal">
+
+                <div class="service-icon">
+                    ❤️
+                </div>
+
+                <h3>
+                    القلب والأوعية
+                </h3>
+
+                <p>
+                    فحوصات ومتابعة أمراض القلب
+                    وضغط الدم والأوعية الدموية.
+                </p>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <div class="service-icon">
+                    🦷
+                </div>
+
+                <h3>
+                    طب الأسنان
+                </h3>
+
+                <p>
+                    خدمات الأسنان العلاجية والتجميلية
+                    بأحدث التقنيات الطبية.
+                </p>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <div class="service-icon">
+                    👶
+                </div>
+
+                <h3>
+                    الأطفال
+                </h3>
+
+                <p>
+                    رعاية ومتابعة صحية متخصصة
+                    للأطفال منذ الولادة.
+                </p>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <div class="service-icon">
+                    🩺
+                </div>
+
+                <h3>
+                    الباطنة
+                </h3>
+
+                <p>
+                    تشخيص ومتابعة الحالات الباطنية
+                    والأمراض المزمنة.
+                </p>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <div class="service-icon">
+                    🧠
+                </div>
+
+                <h3>
+                    المخ والأعصاب
+                </h3>
+
+                <p>
+                    تقييم ومتابعة الحالات العصبية
+                    تحت إشراف أطباء متخصصين.
+                </p>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <div class="service-icon">
+                    🧪
+                </div>
+
+                <h3>
+                    التحاليل الطبية
+                </h3>
+
+                <p>
+                    مجموعة متنوعة من التحاليل
+                    والفحوصات الطبية.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     ABOUT
+========================================================= -->
+
+<section class="section" id="about">
+
+    <div class="container about-grid">
+
+        <div class="about-image reveal">
+
+            <div class="about-symbol">
+                ⚕
+            </div>
+
+            <div class="about-box">
+
+                <strong>
+                    رعاية تضع الإنسان أولاً
+                </strong>
+
+                <p>
+                    هدفنا تقديم خدمة طبية متميزة
+                    باهتمام حقيقي بكل مريض.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="about-content reveal">
+
+            <div class="section-title" style="text-align:right;margin-bottom:20px">
+
+                <span>
+                    لماذا نحن؟
+                </span>
+
+                <h2>
+                    خبرة طبية،
+                    <br>
+                    اهتمام حقيقي
+                </h2>
+
+            </div>
+
+            <p>
+                في مركز الشفاء الطبي نؤمن أن الطب ليس مجرد
+                تشخيص وعلاج، بل هو اهتمام واستماع ومتابعة.
+                لذلك نعمل على توفير تجربة مريحة للمريض
+                منذ لحظة التواصل معنا وحتى انتهاء رحلة العلاج.
+            </p>
+
+
+            <div class="features">
+
+                <div class="feature">
+                    <span class="check">✓</span>
+                    أطباء متخصصون
+                </div>
+
+                <div class="feature">
+                    <span class="check">✓</span>
+                    أحدث الأجهزة الطبية
+                </div>
+
+                <div class="feature">
+                    <span class="check">✓</span>
+                    مواعيد مرنة
+                </div>
+
+                <div class="feature">
+                    <span class="check">✓</span>
+                    متابعة مستمرة
+                </div>
+
+                <div class="feature">
+                    <span class="check">✓</span>
+                    بيئة نظيفة وآمنة
+                </div>
+
+                <div class="feature">
+                    <span class="check">✓</span>
+                    خدمة عملاء متميزة
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     DOCTORS
+========================================================= -->
+
+<section class="section doctors" id="doctors">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <span>
+                فريقنا الطبي
+            </span>
+
+            <h2>
+                نخبة من الأطباء المتخصصين
+            </h2>
+
+            <p>
+                يمكنك تعديل بيانات الأطباء والأسماء والتخصصات
+                بسهولة من الكود.
+            </p>
+
+        </div>
+
+
+        <div class="doctors-grid">
+
+            <div class="doctor-card reveal">
+
+                <div class="doctor-photo">
+                    👨‍⚕️
+                </div>
+
+                <div class="doctor-info">
+
+                    <h3>
+                        د. أحمد محمد
+                    </h3>
+
+                    <p>
+                        استشاري الباطنة والقلب
+                    </p>
+
+                    <small>
+                        خبرة أكثر من 12 عامًا في التشخيص
+                        والمتابعة الطبية.
+                    </small>
+
+                    <div class="doctor-tags">
+                        <span>باطنة</span>
+                        <span>قلب</span>
+                        <span>ضغط</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="doctor-card reveal">
+
+                <div class="doctor-photo">
+                    👩‍⚕️
+                </div>
+
+                <div class="doctor-info">
+
+                    <h3>
+                        د. سارة محمود
+                    </h3>
+
+                    <p>
+                        أخصائية طب الأطفال
+                    </p>
+
+                    <small>
+                        متابعة نمو وتغذية الأطفال
+                        والتعامل مع الحالات الشائعة.
+                    </small>
+
+                    <div class="doctor-tags">
+                        <span>أطفال</span>
+                        <span>تغذية</span>
+                        <span>حديثي الولادة</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="doctor-card reveal">
+
+                <div class="doctor-photo">
+                    👨‍⚕️
+                </div>
+
+                <div class="doctor-info">
+
+                    <h3>
+                        د. محمد علي
+                    </h3>
+
+                    <p>
+                        أخصائي المخ والأعصاب
+                    </p>
+
+                    <small>
+                        تشخيص ومتابعة الحالات العصبية
+                        والصداع واضطرابات الأعصاب.
+                    </small>
+
+                    <div class="doctor-tags">
+                        <span>أعصاب</span>
+                        <span>صداع</span>
+                        <span>متابعة</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     BOOKING
+========================================================= -->
+
+<section class="section booking-section" id="booking">
+
+    <div class="container booking-grid">
+
+        <div class="booking-text reveal">
+
+            <h2>
+                احجز موعدك
+                <br>
+                بسهولة وسرعة
+            </h2>
+
+            <p>
+                املأ البيانات وسيتم التواصل معك لتأكيد
+                الموعد المناسب لك.
+            </p>
+
+            <div class="booking-list">
+
+                <div>
+                    ✓ حجز سريع
+                </div>
+
+                <div>
+                    ✓ اختيار التخصص
+                </div>
+
+                <div>
+                    ✓ اختيار الطبيب
+                </div>
+
+                <div>
+                    ✓ تأكيد الموعد هاتفيًا
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <form
+            class="booking-form reveal"
+            id="bookingForm"
+        >
+
+            <h3>
+                طلب حجز موعد
+            </h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>
+                        الاسم بالكامل *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="patientName"
+                        placeholder="اكتب اسمك"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        رقم الهاتف *
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="patientPhone"
+                        placeholder="01xxxxxxxxx"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        التخصص *
+                    </label>
+
+                    <select
+                        id="specialty"
+                        required
+                    >
+
+                        <option value="">
+                            اختر التخصص
+                        </option>
+
+                        <option>
+                            الباطنة
+                        </option>
+
+                        <option>
+                            القلب والأوعية
+                        </option>
+
+                        <option>
+                            الأطفال
+                        </option>
+
+                        <option>
+                            الأسنان
+                        </option>
+
+                        <option>
+                            المخ والأعصاب
+                        </option>
+
+                        <option>
+                            التحاليل الطبية
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        الطبيب
+                    </label>
+
+                    <select id="doctor">
+
+                        <option>
+                            لا يهم
+                        </option>
+
+                        <option>
+                            د. أحمد محمد
+                        </option>
+
+                        <option>
+                            د. سارة محمود
+                        </option>
+
+                        <option>
+                            د. محمد علي
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        التاريخ *
+                    </label>
+
+                    <input
+                        type="date"
+                        id="appointmentDate"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        الوقت *
+                    </label>
+
+                    <select
+                        id="appointmentTime"
+                        required
+                    >
+
+                        <option value="">
+                            اختر الوقت
+                        </option>
+
+                        <option>10:00 صباحًا</option>
+                        <option>11:00 صباحًا</option>
+                        <option>12:00 ظهرًا</option>
+                        <option>01:00 مساءً</option>
+                        <option>02:00 مساءً</option>
+                        <option>04:00 مساءً</option>
+                        <option>05:00 مساءً</option>
+                        <option>06:00 مساءً</option>
+                        <option>07:00 مساءً</option>
+                        <option>08:00 مساءً</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        ملاحظات
+                    </label>
+
+                    <textarea
+                        id="notes"
+                        placeholder="اكتب أي ملاحظات إضافية..."
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+                style="width:100%"
+            >
+                📅 إرسال طلب الحجز
+            </button>
+
+            <div class="form-note">
+                * سيتم التواصل معك لتأكيد الحجز.
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     TESTIMONIALS
+========================================================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <span>
+                آراء المرضى
+            </span>
+
+            <h2>
+                ماذا يقول مرضاؤنا؟
+            </h2>
+
+        </div>
+
+
+        <div class="testimonials-grid">
+
+            <div class="testimonial reveal">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    "تعامل ممتاز جدًا من الاستقبال
+                    والدكتور، والمكان نظيف والخدمة
+                    محترمة."
+                </p>
+
+                <div class="person">
+
+                    <div class="person-avatar">
+                        م
+                    </div>
+
+                    <div>
+                        <strong>
+                            محمد أحمد
+                        </strong>
+
+                        <small>
+                            مريض
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="testimonial reveal">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    "حجز الموعد كان سهل جدًا،
+                    والدكتور اهتم بكل التفاصيل
+                    وشرح الحالة بطريقة واضحة."
+                </p>
+
+                <div class="person">
+
+                    <div class="person-avatar">
+                        س
+                    </div>
+
+                    <div>
+                        <strong>
+                            سارة محمود
+                        </strong>
+
+                        <small>
+                            مريضة
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="testimonial reveal">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    "تجربة جيدة جدًا من أول التواصل
+                    وحتى المتابعة بعد الكشف."
+                </p>
+
+                <div class="person">
+
+                    <div class="person-avatar">
+                        ع
+                    </div>
+
+                    <div>
+                        <strong>
+                            عمر خالد
+                        </strong>
+
+                        <small>
+                            مريض
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FAQ
+========================================================= -->
+
+<section class="section faq">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <span>
+                الأسئلة الشائعة
+            </span>
+
+            <h2>
+                عندك سؤال؟
+            </h2>
+
+        </div>
+
+
+        <div class="faq-container">
+
+            <div class="faq-item reveal">
+
+                <button class="faq-question">
+
+                    <span>
+                        كيف يمكنني حجز موعد؟
+                    </span>
+
+                    <span>
+                        +
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+                        يمكنك استخدام نموذج الحجز الموجود
+                        في الموقع، أو الاتصال مباشرة على
+                        رقم المركز لتأكيد الموعد.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="faq-item reveal">
+
+                <button class="faq-question">
+
+                    <span>
+                        هل يمكن تغيير موعد الحجز؟
+                    </span>
+
+                    <span>
+                        +
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+                        نعم، يمكنك التواصل مع المركز هاتفيًا
+                        لتغيير الموعد حسب المواعيد المتاحة.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="faq-item reveal">
+
+                <button class="faq-question">
+
+                    <span>
+                        هل توجد خدمة طوارئ؟
+                    </span>
+
+                    <span>
+                        +
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+                        يمكنك التواصل مع المركز لمعرفة
+                        الخدمات المتاحة حاليًا.
+                        في حالات الطوارئ الطبية الخطيرة
+                        يجب التوجه إلى أقرب قسم طوارئ.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="faq-item reveal">
+
+                <button class="faq-question">
+
+                    <span>
+                        ما هي مواعيد العمل؟
+                    </span>
+
+                    <span>
+                        +
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+                        السبت إلى الخميس من 10 صباحًا
+                        حتى 9 مساءً، ويمكنك تعديل المواعيد
+                        من بيانات الموقع.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     CONTACT
+========================================================= -->
+
+<section class="section" id="contact">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <span>
+                تواصل معنا
+            </span>
+
+            <h2>
+                نحن هنا لمساعدتك
+            </h2>
+
+        </div>
+
+
+        <div class="contact-grid">
+
+            <div class="contact-card reveal">
+
+                <h3>
+                    بيانات المركز
+                </h3>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        ☎
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            الهاتف
+                        </strong>
+
+                        <span>
+                            <a href="tel:01066336953">
+                                01066336953
+                            </a>
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        ✉
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            البريد الإلكتروني
+                        </strong>
+
+                        <span>
+                            ضع بريدك الصحيح هنا
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        📍
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            العنوان
+                        </strong>
+
+                        <span>
+                            مصر - العاشر من رمضان
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        🕐
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            مواعيد العمل
+                        </strong>
+
+                        <span>
+                            السبت - الخميس
+                            <br>
+                            10 صباحًا - 9 مساءً
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="tel:01066336953"
+                    class="btn btn-primary"
+                    style="width:100%;margin-top:10px"
+                >
+                    ☎ اتصل بالمركز
+                </a>
+
+            </div>
+
+
+            <div class="map reveal">
+
+                <!--
+                    غيّر رابط Google Maps هنا
+                    إلى موقع المركز الحقيقي.
+                -->
+
+                <iframe
+                    src="https://www.google.com/maps?q=10th%20of%20Ramadan%20Egypt&output=embed"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <div class="container footer-grid">
+
+        <div class="footer-brand">
+
+            <div class="logo" style="color:white">
+
+                <div class="logo-icon">
+                    ⚕
+                </div>
+
+                مركز الشفاء الطبي
+
+            </div>
+
+            <p>
+                رعاية طبية متكاملة تجمع بين الخبرة
+                والاهتمام والتكنولوجيا الحديثة.
+            </p>
+
+            <div class="socials">
+
+                <a href="#" aria-label="Facebook">
+                    f
+                </a>
+
+                <a href="#" aria-label="Instagram">
+                    ◎
+                </a>
+
+                <a href="#" aria-label="WhatsApp">
+                    ☎
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-col">
+
+            <h4>
+                روابط سريعة
+            </h4>
+
+            <a href="#home">
+                الرئيسية
+            </a>
+
+            <a href="#about">
+                عن المركز
+            </a>
+
+            <a href="#services">
+                الخدمات
+            </a>
+
+            <a href="#doctors">
+                الأطباء
+            </a>
+
+        </div>
+
+
+        <div class="footer-col">
+
+            <h4>
+                الخدمات
+            </h4>
+
+            <a href="#services">
+                الباطنة
+            </a>
+
+            <a href="#services">
+                القلب
+            </a>
+
+            <a href="#services">
+                الأطفال
+            </a>
+
+            <a href="#services">
+                الأسنان
+            </a>
+
+        </div>
+
+
+        <div class="footer-col">
+
+            <h4>
+                تواصل
+            </h4>
+
+            <a href="tel:01066336953">
+                01066336953
+            </a>
+
+            <a href="#contact">
+                العنوان
+            </a>
+
+            <a href="#booking">
+                حجز موعد
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        ©
+        <span id="year"></span>
+        مركز الشفاء الطبي - جميع الحقوق محفوظة
+
+    </div>
+
+</footer>
+
+
+<!-- =========================================================
+     FLOATING BUTTONS
+========================================================= -->
+
+<a
+    class="whatsapp"
+    href="https://wa.me/201066336953"
+    target="_blank"
+    rel="noopener"
+    aria-label="واتساب"
+>
+    ☎
+</a>
+
+
+<button
+    class="top-btn"
+    id="topBtn"
+    aria-label="العودة للأعلى"
+>
+    ↑
+</button>
+
+
+<div
+    class="toast"
+    id="toast"
+>
+    تم إرسال طلب الحجز بنجاح.
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+    /* =====================================================
+       VARIABLES
+    ===================================================== */
+
+    const header = document.getElementById("header");
+
+    const menuBtn = document.getElementById("menuBtn");
+
+    const mainNav = document.getElementById("mainNav");
+
+    const topBtn = document.getElementById("topBtn");
+
+    const toast = document.getElementById("toast");
+
+    const bookingForm = document.getElementById("bookingForm");
+
+    const dateInput = document.getElementById("appointmentDate");
+
+
+    /* =====================================================
+       MOBILE MENU
+    ===================================================== */
+
+    menuBtn.addEventListener("click", () => {
+
+        mainNav.classList.toggle("open");
+
+        menuBtn.textContent =
+            mainNav.classList.contains("open")
+            ? "×"
+            : "☰";
+
+    });
+
+
+    document.querySelectorAll("#mainNav a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            mainNav.classList.remove("open");
+
+            menuBtn.textContent = "☰";
+
+        });
+
+    });
+
+
+    /* =====================================================
+       HEADER SCROLL
+    ===================================================== */
+
+    window.addEventListener("scroll", () => {
+
+        if (window.scrollY > 30) {
+
+            header.classList.add("scrolled");
+
+        } else {
+
+            header.classList.remove("scrolled");
+
+        }
+
+
+        if (window.scrollY > 500) {
+
+            topBtn.classList.add("show");
+
+        } else {
+
+            topBtn.classList.remove("show");
+
+        }
+
+    });
+
+
+    /* =====================================================
+       BACK TO TOP
+    ===================================================== */
+
+    topBtn.addEventListener("click", () => {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+
+    /* =====================================================
+       SET CURRENT YEAR
+    ===================================================== */
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+
+    /* =====================================================
+       DATE MINIMUM
+    ===================================================== */
+
+    const today = new Date();
+
+    const year = today.getFullYear();
+
+    const month = String(
+        today.getMonth() + 1
+    ).padStart(2, "0");
+
+    const day = String(
+        today.getDate()
+    ).padStart(2, "0");
+
+    dateInput.min =
+        `${year}-${month}-${day}`;
+
+
+    /* =====================================================
+       FAQ
+    ===================================================== */
+
+    document.querySelectorAll(".faq-question")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const item =
+                    button.parentElement;
+
+                const isOpen =
+                    item.classList.contains("open");
+
+
+                document.querySelectorAll(".faq-item")
+                    .forEach(faq => {
+
+                        faq.classList.remove("open");
+
+                    });
+
+
+                if (!isOpen) {
+
+                    item.classList.add("open");
+
+                }
+
+            });
+
+        });
+
+
+    /* =====================================================
+       TOAST
+    ===================================================== */
+
+    function showToast(message) {
+
+        toast.textContent = message;
+
+        toast.classList.add("show");
+
+
+        setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        }, 3500);
+
+    }
+
+
+    /* =====================================================
+       BOOKING FORM
+    ===================================================== */
+
+    bookingForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+
+        const name =
+            document.getElementById("patientName").value.trim();
+
+        const phone =
+            document.getElementById("patientPhone").value.trim();
+
+        const specialty =
+            document.getElementById("specialty").value;
+
+        const doctor =
+            document.getElementById("doctor").value;
+
+        const date =
+            document.getElementById("appointmentDate").value;
+
+        const time =
+            document.getElementById("appointmentTime").value;
+
+        const notes =
+            document.getElementById("notes").value.trim();
+
+
+        if (
+            !name ||
+            !phone ||
+            !specialty ||
+            !date ||
+            !time
+        ) {
+
+            showToast(
+                "من فضلك أكمل البيانات المطلوبة."
+            );
+
+            return;
+
+        }
+
+
+        /* -------------------------------------------------
+           التحقق البسيط من رقم الهاتف المصري
+        ------------------------------------------------- */
+
+        const egyptianPhone =
+            /^(010|011|012|015)[0-9]{8}$/;
+
+
+        if (!egyptianPhone.test(phone)) {
+
+            showToast(
+                "من فضلك اكتب رقم هاتف مصري صحيح."
+            );
+
+            return;
+
+        }
+
+
+        /*
+            النسخة الحالية Front-End فقط.
+
+            يتم حفظ الحجز محليًا داخل المتصفح
+            حتى يكون الموقع قابلًا للتجربة بدون Backend.
+        */
+
+
+        const booking = {
+
+            id:
+                Date.now(),
+
+            name:
+                name,
+
+            phone:
+                phone,
+
+            specialty:
+                specialty,
+
+            doctor:
+                doctor,
+
+            date:
+                date,
+
+            time:
+                time,
+
+            notes:
+                notes,
+
+            createdAt:
+                new Date().toISOString()
+
+        };
+
+
+        let bookings =
+            JSON.parse(
+                localStorage.getItem("clinicBookings")
+            ) || [];
+
+
+        bookings.push(booking);
+
+
+        localStorage.setItem(
+            "clinicBookings",
+            JSON.stringify(bookings)
+        );
+
+
+        /* -------------------------------------------------
+           فتح واتساب برسالة جاهزة
+        ------------------------------------------------- */
+
+        const message =
+
+            `طلب حجز جديد من موقع المركز%0A%0A` +
+
+            `الاسم: ${encodeURIComponent(name)}%0A` +
+
+            `الهاتف: ${encodeURIComponent(phone)}%0A` +
+
+            `التخصص: ${encodeURIComponent(specialty)}%0A` +
+
+            `الطبيب: ${encodeURIComponent(doctor)}%0A` +
+
+            `التاريخ: ${encodeURIComponent(date)}%0A` +
+
+            `الوقت: ${encodeURIComponent(time)}%0A` +
+
+            `ملاحظات: ${encodeURIComponent(notes || "لا توجد")}`;
+
+
+        /*
+            لو عايز إرسال الحجز مباشرة لواتساب
+            بدل الرقم الموجود هنا برقم المركز.
+        */
+
+        const whatsappURL =
+            `https://wa.me/201066336953?text=${message}`;
+
+
+        showToast(
+            "تم تسجيل طلب الحجز بنجاح."
+        );
+
+
+        bookingForm.reset();
+
+
+        /*
+            افتح واتساب بعد لحظات.
+        */
+
+        setTimeout(() => {
+
+            window.open(
+                whatsappURL,
+                "_blank"
+            );
+
+        }, 900);
+
+    });
+
+
+    /* =====================================================
+       SCROLL REVEAL
+    ===================================================== */
+
+    const revealElements =
+        document.querySelectorAll(".reveal");
+
+
+    const observer =
+        new IntersectionObserver(
+
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add(
+                            "visible"
+                        );
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: .12
+            }
+
+        );
+
+
+    revealElements.forEach(element => {
+
+        observer.observe(element);
+
+    });
+
+
+    /* =====================================================
+       ACTIVE NAVIGATION
+    ===================================================== */
+
+    const sections =
+        document.querySelectorAll(
+            "main section[id]"
+        );
+
+
+    window.addEventListener("scroll", () => {
+
+        let current = "";
+
+
+        sections.forEach(section => {
+
+            const sectionTop =
+                section.offsetTop - 150;
+
+
+            if (
+                window.scrollY >= sectionTop
+            ) {
+
+                current =
+                    section.getAttribute("id");
+
+            }
+
+        });
+
+
+        document.querySelectorAll(
+            "#mainNav a"
+        ).forEach(link => {
+
+            link.classList.remove("active");
+
+
+            const href =
+                link.getAttribute("href");
+
+
+            if (href === "#" + current) {
+
+                link.classList.add("active");
+
+            }
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>
